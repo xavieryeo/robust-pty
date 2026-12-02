@@ -5,11 +5,11 @@ applyTo: "**"
 
 # robust-pty
 
-strict-pty is proposed Linux-first PTY infrastructure: allocation, descriptors, terminal settings, I/O, lifecycle and optional IPC/async adapters. Do not assume proposed features exist.
+robust-pty is proposed Linux-first PTY infrastructure: allocation, descriptors, terminal settings, I/O, lifecycle and optional IPC/async adapters. Do not assume proposed features exist.
 
 - Keep the core runtime-independent. Process execution, sandbox/VMM orchestration, rendering, multiplexing and session daemons are out of scope; authentication, supervision and security policy belong to callers.
 - **Strict** means establish the requested guarantee or return an error, never silently downgrade it. Preserve caller and host security policy; avoid process-wide state changes.
-- Keep **pty-conformance** independent of strict-pty and majority competitor output. Use documented contracts and independent kernel fixtures as oracles; preserve adapter behavior and compare only claimed guarantees.
+- Keep **pty-conformance** independent of robust-pty and majority competitor output. Use documented contracts and independent kernel fixtures as oracles; preserve adapter behavior and compare only claimed guarantees.
 - Keep tracing optional in the conformance harness and out of the library. Never implicitly log terminal contents or sensitive data.
 - Use isolated, bounded tests; never operate on the developer's controlling terminal or exhaust shared host resources.
 - **Peer** means the opposite PTY endpoint; use **IPC peer** for the process at the other end of a socket.

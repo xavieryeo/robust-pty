@@ -10,7 +10,7 @@ The security-profile roadmap is a plan, not implemented coverage:
 - Add Landlock, SELinux/AppArmor, Bubblewrap and rootless OCI when relevant. Defer LXC/LXD, gVisor and microVM profiles until a concrete use case justifies them.
 - Define prerequisites, expected allowed/denied operations, an independent oracle and teardown for each profile. Verify active enforcement, distinguish unsupported/skipped/harness failures, and never weaken host protections or silently privilege tests to pass.
 
-Test environments remain separate from library dependencies. A sandbox integration may expose a minimal interface only for an approved requirement; it does not expand strict-pty into an environment manager.
+Test environments remain separate from library dependencies. A sandbox integration may expose a minimal interface only for an approved requirement; it does not expand robust-pty into an environment manager.
 
 ## Install the engineering skills
 
