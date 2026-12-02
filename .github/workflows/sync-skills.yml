@@ -1,9 +1,11 @@
 name: Sync skills
 
 # Keeps .agents/skills (read by Codex) and .claude/skills (read by Claude Code)
-# identical. A change pushed to one side is copied to the other in a follow-up
-# commit on the same branch. A file changed differently on both sides since the
-# trees last matched fails the run and is left for a person to resolve.
+# identical, and likewise AGENTS.md (Codex) and CLAUDE.md (Claude Code). A
+# change pushed to one side is copied to the other in a follow-up commit on the
+# same branch. A file changed differently on both sides since they last matched
+# fails the run and is left for a person to resolve, as does deleting only one
+# of AGENTS.md and CLAUDE.md.
 # Rules and exit codes: .github/scripts/sync_skills.py
 
 on:
@@ -12,6 +14,8 @@ on:
     paths:
       - ".agents/skills/**"
       - ".claude/skills/**"
+      - "AGENTS.md"
+      - "CLAUDE.md"
       - ".github/scripts/sync_skills.py"
       - ".github/scripts/test_sync_skills.py"
       - ".github/workflows/sync-skills.yml"
@@ -29,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0 # the script looks back to the last commit where the trees matched
 

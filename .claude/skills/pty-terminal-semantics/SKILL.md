@@ -19,4 +19,4 @@ Owns terminal behavior: the allocation sequence, termios, line discipline, windo
 
 ## Verification
 
-Use fresh PTYs and isolated helper sessions, known terminal settings and explicit synchronization. Test raw/canonical behavior, transformations, resize and unintended controlling-terminal acquisition. See [PTY pitfalls](../../../knowledge/pty.md) and https://man7.org/linux/man-pages/man3/termios.3.html.
+Use fresh PTYs and isolated helper sessions, known terminal settings and explicit synchronization. Test raw/canonical behavior, transformations, resize and unintended controlling-terminal acquisition. See [PTY pitfalls](../historical-failure-analysis/knowledge/pty.md) and https://man7.org/linux/man-pages/man3/termios.3.html.

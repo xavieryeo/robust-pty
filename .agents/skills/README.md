@@ -1,6 +1,6 @@
 # Skill index and routing
 
-Instruction-only Agent Skills live in two identical copies: `.agents/skills/<name>/SKILL.md` (Codex's repo-local layout) and `.claude/skills/<name>/SKILL.md` (Claude Code's). Edit either copy. On every push, the [sync-skills workflow](../../.github/workflows/sync-skills.yml) copies the change to the other copy in a follow-up commit, so pull before continuing. If the same file was changed differently in both copies since they last matched, the workflow fails and nothing is copied; make the two versions identical and push again. Check locally with `python3 .github/scripts/sync_skills.py`. Use [AGENTS.md](../../AGENTS.md) for always-applicable policy and terms; activate only relevant skills.
+Instruction-only Agent Skills live in two identical copies: `.agents/skills/<name>/SKILL.md` (Codex's repo-local layout) and `.claude/skills/<name>/SKILL.md` (Claude Code's). Edit either copy. On every push, the [sync-skills workflow](../../.github/workflows/sync-skills.yml) copies the change to the other copy in a follow-up commit, so pull before continuing. If the same file was changed differently in both copies since they last matched, the workflow fails and nothing is copied; make the two versions identical and push again. Check locally with `python3 .github/scripts/sync_skills.py`. The same workflow keeps `AGENTS.md` and `CLAUDE.md` identical, and refuses to delete only one of them. Use [AGENTS.md](../../AGENTS.md) for always-applicable policy and terms; activate only relevant skills.
 
 Every skill has the same layout: Scope (what it owns and what it hands off), Method, optional topic sections, Verification, and optional notes. Its description says when to load it and when not to.
 
@@ -8,7 +8,7 @@ Every skill has the same layout: Scope (what it owns and what it hands off), Met
 |---|---|---|
 | Foundation | engineering-perspective-review | Whether work is worth doing: milestones, scope growth, long investigations, substantial dependencies |
 | Foundation | first-principles-engineering | Requirements, invariants and the simplest design for new or unstated work |
-| Foundation | historical-failure-analysis | Prior defects before substantive kernel/unsafe/security/concurrency/async/IPC/API changes; `knowledge/` |
+| Foundation | historical-failure-analysis | Prior defects before substantive kernel/unsafe/security/concurrency/async/IPC/API changes; its `knowledge/` folder |
 | Foundation | software-architecture | Module and crate structure, feature boundaries, dependency direction |
 | Rust | rust-idiomatic-engineering | Code shape: types, signatures, error types, documented API contracts |
 | Rust | rust-soundness | Every unsafe operation and the safe APIs built on it |

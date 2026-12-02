@@ -19,4 +19,4 @@ Owns the optional async adapters and their reactor contract. The core's I/O rule
 
 ## Verification
 
-Test false readiness, partial I/O, cancellation, slow consumers, peer close/reopen, reactor teardown and transfer. Exercise single/multithread runtimes when supported; measure idle CPU. Consult the AsyncFd documentation for the pinned Tokio version (https://docs.rs/tokio/<version>/tokio/io/unix/struct.AsyncFd.html) and [Rust pitfalls](../../../knowledge/rust.md).
+Test false readiness, partial I/O, cancellation, slow consumers, peer close/reopen, reactor teardown and transfer. Exercise single/multithread runtimes when supported; measure idle CPU. Consult the AsyncFd documentation for the pinned Tokio version (https://docs.rs/tokio/<version>/tokio/io/unix/struct.AsyncFd.html) and [Rust pitfalls](../historical-failure-analysis/knowledge/rust.md).

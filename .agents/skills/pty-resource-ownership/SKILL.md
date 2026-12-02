@@ -22,4 +22,4 @@ Owns PTY descriptors from acquisition to release: flags, adoption and validation
 
 ## Verification
 
-Use isolated exec inheritance checks, wrong endpoint fixtures, malformed ancillary messages, failure injection and controlled FD-count deltas. Test aliases and interrupted transfer. See [Linux](../../../knowledge/linux.md) and [PTY](../../../knowledge/pty.md) pitfalls.
+Use isolated exec inheritance checks, wrong endpoint fixtures, malformed ancillary messages, failure injection and controlled FD-count deltas. Test aliases and interrupted transfer. See [Linux](../historical-failure-analysis/knowledge/linux.md) and [PTY](../historical-failure-analysis/knowledge/pty.md) pitfalls.

@@ -19,4 +19,4 @@ Owns the kernel contract under an operation: syscall and ioctl behavior, what an
 
 ## Verification
 
-Create minimal bounded real-kernel probes, independent expected results and cleanup. Record conditions and distinguish unsupported platforms/features. See [Linux pitfalls](../../../knowledge/linux.md), https://man7.org/linux/man-pages/ and https://docs.kernel.org/.
+Create minimal bounded real-kernel probes, independent expected results and cleanup. Record conditions and distinguish unsupported platforms/features. See [Linux pitfalls](../historical-failure-analysis/knowledge/linux.md), https://man7.org/linux/man-pages/ and https://docs.kernel.org/.

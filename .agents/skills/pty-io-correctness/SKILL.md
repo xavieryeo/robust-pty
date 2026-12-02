@@ -21,4 +21,4 @@ Owns reading and writing PTY endpoints in the core: progress, errors, EOF and ha
 
 ## Verification
 
-Test both endpoints, deliberate raw/nonraw modes, partial I/O, empty nonblocking reads, controlled peer close/reopen, slow consumer and final-output drain. Use explicit barriers, bounded deadlines and isolated helpers. Compare exact bytes only under justified conditions. See [PTY pitfalls](../../../knowledge/pty.md).
+Test both endpoints, deliberate raw/nonraw modes, partial I/O, empty nonblocking reads, controlled peer close/reopen, slow consumer and final-output drain. Use explicit barriers, bounded deadlines and isolated helpers. Compare exact bytes only under justified conditions. See [PTY pitfalls](../historical-failure-analysis/knowledge/pty.md).

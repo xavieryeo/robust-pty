@@ -19,7 +19,7 @@ Understand the actual authority and enforcement mechanisms under which PTY opera
 
 ## Verification
 
-Record kernel/config, user/mount namespace, credentials/capability sets, active policy/filter and relevant device access. Test authority-bearing operations, FD inheritance/transfer and cleanup; distinguish policy denial from implementation defect. Link historical findings and residual assumptions. Consult [security history](../../../knowledge/linux-security.md).
+Record kernel/config, user/mount namespace, credentials/capability sets, active policy/filter and relevant device access. Test authority-bearing operations, FD inheritance/transfer and cleanup; distinguish policy denial from implementation defect. Link historical findings and residual assumptions. Consult [security history](../historical-failure-analysis/knowledge/linux-security.md).
 
 ## Mechanism notes
 

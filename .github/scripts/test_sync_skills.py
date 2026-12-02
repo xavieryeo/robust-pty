@@ -275,6 +275,117 @@ class SyncTest(unittest.TestCase):
         self.commit(add=False)
         self.assert_refused(f"{A}/a/vendored (git mode 160000)")
 
+    # instruction files (AGENTS.md <-> CLAUDE.md) --------------------------
+    def instructions(self, data):
+        self.write("AGENTS.md", data)
+        self.write("CLAUDE.md", data)
+
+    def assert_instructions(self, rev, data, mode="100644"):
+        for side in ("AGENTS.md", "CLAUDE.md"):
+            self.assertEqual(self.snapshot(rev, side), {"": (mode, data)}, side)
+
+    def test_agents_md_change_is_copied_to_claude_md(self):
+        self.instructions(b"rules\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        self.write("AGENTS.md", b"new rules\n")
+        tip = self.commit()
+        code, out, err = self.push_sync()
+        self.assertEqual(code, 0, err)
+        self.assertIn("AGENTS.md -> CLAUDE.md: update\n", out)
+        new = self.remote_tip()
+        self.assertEqual(self.git(self.origin, "rev-parse", f"{new}^"), tip, "fast-forward")
+        self.assert_instructions(new, b"new rules\n")
+        self.assert_synced(new, {"a/SKILL.md": b"a\n"})
+        message = self.git(self.origin, "log", "-1", "--format=%B", new)
+        self.assertIn("Base: ", message)
+        self.assertIn("(AGENTS.md <-> CLAUDE.md)", message)
+
+    def test_missing_claude_md_is_created_from_agents_md(self):
+        self.write("AGENTS.md", b"rules\n")
+        self.commit("agents only")
+        code, out, err = self.push_sync()
+        self.assertEqual(code, 0, err)
+        self.assertIn("AGENTS.md -> CLAUDE.md: create", out)
+        self.assert_instructions(self.remote_tip(), b"rules\n")
+
+    def test_skill_and_instruction_changes_sync_in_one_commit(self):
+        self.instructions(b"rules\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        self.write("CLAUDE.md", b"claude rules\n")
+        self.write(f"{A}/a/SKILL.md", b"a2\n")
+        tip = self.commit()
+        code, out, err = self.push_sync()
+        self.assertEqual(code, 0, err)
+        new = self.remote_tip()
+        self.assertEqual(self.git(self.origin, "rev-parse", f"{new}^"), tip, "one sync commit")
+        self.assert_instructions(new, b"claude rules\n")
+        self.assert_synced(new, {"a/SKILL.md": b"a2\n"})
+
+    def test_each_pair_has_its_own_base(self):
+        # The skill trees stop matching in the second commit while the two
+        # instruction files still match there. A base shared by both pairs
+        # (the first commit) would see both instruction files changed and
+        # report a false conflict.
+        self.instructions(b"v1\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        self.write(f"{A}/a/SKILL.md", b"a2\n")
+        self.instructions(b"v2\n")
+        self.commit("unsynced skill edit; instructions edited alike")
+        self.write("CLAUDE.md", b"v3\n")
+        self.commit("claude edit")
+        code, _, err = self.push_sync()
+        self.assertEqual(code, 0, err)
+        self.assert_instructions(self.remote_tip(), b"v3\n")
+        self.assert_synced(self.remote_tip(), {"a/SKILL.md": b"a2\n"})
+
+    def test_instruction_conflict_refuses_the_whole_run(self):
+        self.instructions(b"rules\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        self.write("AGENTS.md", b"from agents\n")
+        self.write("CLAUDE.md", b"from claude\n")
+        self.write(f"{A}/a/SKILL.md", b"unrelated\n")  # not synced either
+        self.commit()
+        self.assert_refused("conflict AGENTS.md: changed differently in AGENTS.md and CLAUDE.md")
+
+    def test_mode_difference_is_not_a_base(self):
+        # The second commit has equal blobs but different modes. Taking it as
+        # the base would make CLAUDE.md the only side that changed and drop
+        # AGENTS.md's mode change silently; both sides changed since the start.
+        self.instructions(b"rules\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        (self.repo / "AGENTS.md").chmod(0o755)
+        self.git(self.repo, "update-index", "--chmod=+x", "AGENTS.md")
+        self.commit("agents chmod")
+        self.write("CLAUDE.md", b"claude rules\n")
+        self.commit("claude edit")
+        self.assert_refused("conflict AGENTS.md")
+
+    def test_deleting_one_instruction_file_is_refused(self):
+        self.instructions(b"rules\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        self.remove("CLAUDE.md")
+        self.commit()
+        self.assert_refused("CLAUDE.md was deleted but AGENTS.md was not")
+        self.remove("AGENTS.md")  # deleting both stops syncing them
+        tip = self.commit("delete both")
+        code, out, err = self.push_sync()
+        self.assertEqual(code, 0, err)
+        self.assertIn("in sync", out)
+        self.assertEqual(self.remote_tip(), tip)
+
+    def test_claude_md_symlink_is_refused(self):
+        self.write("AGENTS.md", b"rules\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        self.inject("120000", self.blob(b"AGENTS.md"), "CLAUDE.md")
+        self.commit(add=False)
+        self.assert_refused("only regular files", "CLAUDE.md (git mode 120000)")
+
+    def test_agents_md_directory_is_refused(self):
+        self.write("AGENTS.md/rules.md", b"rules\n")
+        self.write("CLAUDE.md", b"rules\n")
+        self.start({"a/SKILL.md": b"a\n"})
+        self.assert_refused("AGENTS.md must be a file, not a directory")
+
     # check mode ----------------------------------------------------------
     def test_check_mode_reports_without_writing(self):
         self.start({"a/SKILL.md": b"a\n"})

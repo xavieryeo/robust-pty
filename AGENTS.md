@@ -1,6 +1,6 @@
 # Engineering doctrine
 
-Scope: strict-pty and implementation-neutral pty-conformance work. Apply this policy to every change. Select relevant skills using [the skill index](docs/engineering/skills.md); do not load all 23 for every task.
+Scope: strict-pty and implementation-neutral pty-conformance work. Apply this policy to every change. Select relevant skills using [the skill index](.agents/skills/README.md); do not load all 23 for every task.
 
 ## Scope
 
@@ -14,7 +14,7 @@ strict-pty is proposed Linux-first hardened PTY infrastructure: allocation, type
 ## Mandatory principles
 
 1. Understand the kernel object, ABI, Rust contract and consumer requirement before abstracting. Separate specified, implementation-specific, observed and unverified behavior.
-2. Learn from prior defects, fixes and existing designs before substantive OS-facing, security, unsafe, async, concurrent, IPC or major API work. Read relevant knowledge entries and original sources; do not invent citations, root causes or guarantees.
+2. Learn from prior defects, fixes and existing designs before substantive OS-facing, security, unsafe, async, concurrent, IPC or major API work. Read relevant [knowledge entries](.agents/skills/historical-failure-analysis/knowledge/README.md) and original sources; do not invent citations, root causes or guarantees.
 3. Prefer the simplest correct solution. Reuse std and safe rustix primitives; add abstractions, dependencies, unsafe code, threads, caches and runtimes only for demonstrated needs. Keep the core runtime-independent.
 4. Make resource ownership and authority explicit. Prefer OwnedFd/BorrowedFd and RAII. Track descriptor inheritance, aliases, shared open file descriptions, transfer and cleanup; Rust ownership is not exclusive kernel ownership.
 5. Fail closed when a requested security guarantee cannot be established. Never silently downgrade strict allocation or suppress consequential errors. Ordinary I/O errors are not automatically security failures.

@@ -17,4 +17,4 @@ IDs are `<PREFIX>-<NNN>`, with one prefix per file: LINUX (linux.md), PTY (pty.m
 
 ## Maintenance
 
-Read actual sources and pinned versions. Do not infer root causes from issue symptoms, or universal ABI promises from observations. Update entries when evidence changes; link implemented tests and distinguish preventive regressions from actual defect reproduction. Never run arbitrary downloaded PoCs. Use [historical-failure-analysis](../.agents/skills/historical-failure-analysis/SKILL.md) for substantive changes.
+Read actual sources and pinned versions. Do not infer root causes from issue symptoms, or universal ABI promises from observations. Update entries when evidence changes; link implemented tests and distinguish preventive regressions from actual defect reproduction. Never run arbitrary downloaded PoCs. Use [historical-failure-analysis](../SKILL.md) for substantive changes.

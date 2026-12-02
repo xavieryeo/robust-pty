@@ -20,4 +20,4 @@ Owns every unsafe operation and the safe APIs built on it. Ordinary ownership an
 
 ## Verification
 
-Read Rust Reference, Nomicon, std I/O safety and [Rust pitfalls](../../../knowledge/rust.md). Use Miri for supported userspace logic, sanitizers where appropriate and real kernel tests for OS interactions. A passing run is not proof of soundness.
+Read Rust Reference, Nomicon, std I/O safety and [Rust pitfalls](../historical-failure-analysis/knowledge/rust.md). Use Miri for supported userspace logic, sanitizers where appropriate and real kernel tests for OS interactions. A passing run is not proof of soundness.
