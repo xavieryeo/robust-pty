@@ -2,6 +2,16 @@
 
 Engineering doctrine for proposed Linux-first PTY infrastructure and independent PTY conformance work. See [AGENTS.md](AGENTS.md) for scope and guarantees; implementation is not present yet.
 
+## Planned conformance coverage
+
+The security-profile roadmap is a plan, not implemented coverage:
+
+- Start with native unprivileged Linux, capability reductions, isolated FD limits, user/mount namespaces and seccomp denial.
+- Add Landlock, SELinux/AppArmor, Bubblewrap and rootless OCI when relevant. Defer LXC/LXD, gVisor and microVM profiles until a concrete use case justifies them.
+- Define prerequisites, expected allowed/denied operations, an independent oracle and teardown for each profile. Verify active enforcement, distinguish unsupported/skipped/harness failures, and never weaken host protections or silently privilege tests to pass.
+
+Test environments remain separate from library dependencies. A sandbox integration may expose a minimal interface only for an approved requirement; it does not expand strict-pty into an environment manager.
+
 ## Install the engineering skills
 
 Shared skills and their reference knowledge live in [xavieryeo/robust-skills](https://github.com/xavieryeo/robust-skills). This repository consumes a pinned release through [APM](https://github.com/microsoft/apm).
