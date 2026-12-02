@@ -1,6 +1,7 @@
 # APM installs the pinned shared skills locally for both assistants.
 .agents/skills/
 .claude/skills/
+.claude/rules/
 apm_modules/
 .apm-local/
 __pycache__/
