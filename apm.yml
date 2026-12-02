@@ -1,0 +1,10 @@
+name: robust-pty
+version: 0.1.0
+description: Linux-first PTY engineering and independent conformance work.
+targets: [codex, claude]
+includes:
+  - .apm/instructions/
+dependencies:
+  apm:
+    - git: https://github.com/xavieryeo/robust-skills.git
+      ref: v0.1.1
