@@ -36,28 +36,13 @@ import os
 import subprocess
 import sys
 import tempfile
-from typing import NamedTuple
 
 AGENTS = ".agents/skills"
 CLAUDE = ".claude/skills"
+# (left, right, single file rather than a directory tree)
+PAIRS = ((AGENTS, CLAUDE, False), ("AGENTS.md", "CLAUDE.md", True))
 REGULAR_MODES = frozenset({"100644", "100755"})
 PUSH_ATTEMPTS = 3
-
-
-class Pair(NamedTuple):
-    left: str
-    right: str
-    single_file: bool  # one file at each path rather than a directory tree
-
-    def other(self, side: str) -> str:
-        return self.right if side == self.left else self.left
-
-    def path(self, side: str, rel: str) -> str:
-        """Repository path of rel on side; a single file's rel is ""."""
-        return f"{side}/{rel}" if rel else side
-
-
-PAIRS = (Pair(AGENTS, CLAUDE, False), Pair("AGENTS.md", "CLAUDE.md", True))
 
 
 class Refused(Exception):
@@ -91,137 +76,132 @@ def resolve(repo: str, rev: str) -> str:
                       f"{rev}^{{commit}}")).strip()
 
 
-def tree_files(repo: str, commit: str, prefix: str, single_file: bool = False) -> dict:
-    """{path below prefix: (mode, object id)} for every entry under prefix.
-
-    With single_file, an entry at prefix itself is keyed "". Entries below
-    prefix are still listed, so a directory where a file belongs can be refused.
-    """
-    out = git(repo, "ls-tree", "-r", "-z", "--full-tree", commit, "--", prefix)
+def entries(repo: str, rev: str, *paths: str, recursive: bool = False) -> dict:
+    """Read {path: (mode, object id)} directly from a commit or tree."""
+    flags = ["-r"] if recursive else []
+    out = git(repo, "ls-tree", "-z", "--full-tree", *flags, rev, "--", *paths)
     files = {}
-    for record in out.split(b"\0"):
-        if not record:
-            continue
+    for record in filter(None, out.split(b"\0")):
         meta, raw_path = record.split(b"\t", 1)
         mode, _kind, oid = decode(meta).split(" ")
-        path = decode(raw_path)
-        if single_file and path == prefix:
-            files[""] = (mode, oid)
-        elif path.startswith(prefix + "/"):
-            files[path[len(prefix) + 1:]] = (mode, oid)
+        files[decode(raw_path)] = (mode, oid)
     return files
 
 
-def find_base(repo: str, commits: list, pair: Pair):
-    """Most recent of commits (newest first) where both sides of pair match."""
-    query = "".join(f"{c}:{pair.left}\n{c}:{pair.right}\n" for c in commits)
-    answers = decode(git(repo, "cat-file", "--batch-check=%(objectname)",
-                         stdin=encode(query))).splitlines()
-    for i, candidate in enumerate(commits):
-        left, right = (None if line.endswith(" missing") else line
-                       for line in answers[2 * i:2 * i + 2])
-        if left != right:
-            continue
-        # A tree id covers its entries' modes; a blob id says nothing about
-        # the file's own mode, so compare single files' entries as well.
-        if pair.single_file and left is not None and (
-                tree_files(repo, candidate, pair.left, True)
-                != tree_files(repo, candidate, pair.right, True)):
-            continue
-        return candidate
+def find_base(repo: str, commits: list, left: str, right: str):
+    """First commit (newest first) with equal entries, including their modes."""
+    for commit in commits:
+        roots = entries(repo, commit, left, right)
+        if roots.get(left) == roots.get(right):
+            return commit
     if git(repo, "rev-parse", "--is-shallow-repository").strip() == b"true":
-        raise GitError(f"no commit where {pair.left} and {pair.right} match is in "
+        raise GitError(f"no commit where {left} and {right} match is in "
                        "the fetched history; fetch full history "
                        "(actions/checkout fetch-depth: 0)")
-    # Never matched: compare against empty sides. A path on one side only is
-    # copied; a path present on both sides with different content conflicts.
+    # No matching commit: every existing file counts as a new addition.
     return None
 
 
+def full_path(side: str, rel: str) -> str:
+    return f"{side}/{rel}" if rel else side
+
+
+def read_side(repo: str, commit: str, side: str, single_file: bool) -> dict:
+    """Read and validate one side; a single file uses the relative path ''."""
+    root = entries(repo, commit, side).get(side)
+    if root is None:
+        return {}
+    mode, oid = root
+    if single_file:
+        if mode == "040000":
+            raise Refused(f"{side} must be a file, not a directory")
+        files = {"": root}
+    else:
+        if mode != "040000":
+            raise Refused(f"{side} must be a directory (git mode {mode})")
+        files = entries(repo, oid, recursive=True)
+    for rel, (mode, _oid) in files.items():
+        if mode not in REGULAR_MODES:
+            raise Refused(f"only regular files can be synced; found: "
+                          f"{full_path(side, rel)} (git mode {mode})")
+    return files
+
+
+def changed_paths(repo: str, base, commit: str, side: str, files: dict) -> set:
+    if base is None:
+        return set(files)
+    # Renames are a deletion plus an addition. NULs preserve arbitrary filenames.
+    out = git(repo, "diff", "--name-only", "--no-renames", "--no-ext-diff", "-z",
+              base, commit, "--", side)
+    return {decode(path)[len(side) + 1:] for path in out.split(b"\0") if path}
+
+
 def plan(repo: str, commit: str):
-    """Return (bases, head, changes, conflicts) for making every pair identical.
-
-    bases maps each pair to its base commit or None; head maps each side to
-    its files. A change is (pair, source side, path, entry), where entry None
-    means delete; a conflict is (pair, path).
-    """
-    head = {side: tree_files(repo, commit, side, pair.single_file)
-            for pair in PAIRS for side in (pair.left, pair.right)}
-    unsupported = sorted(f"{pair.path(side, rel)} (git mode {mode})"
-                         for pair in PAIRS for side in (pair.left, pair.right)
-                         for rel, (mode, _oid) in head[side].items()
-                         if mode not in REGULAR_MODES)
-    if unsupported:
-        raise Refused("only regular files can be synced; found:\n  "
-                      + "\n  ".join(unsupported))
-    directories = [side for pair in PAIRS if pair.single_file
-                   for side in (pair.left, pair.right) if set(head[side]) - {""}]
-    if directories:
-        raise Refused(f"{' and '.join(directories)} must be a file, not a directory")
+    """Validate all pairs, then return ({destination: entry or None}, message)."""
     commits = decode(git(repo, "rev-list", "--first-parent", commit)).split()
-    bases, changes, conflicts = {}, [], []
-    for pair in PAIRS:
-        base = bases[pair] = find_base(repo, commits, pair)
-        # Both sides were identical at the base, so either one gives the old state.
-        old = tree_files(repo, base, pair.left, pair.single_file) if base else {}
-        lefts, rights = head[pair.left], head[pair.right]
-        for rel in sorted(set(lefts) | set(rights) | set(old)):
-            left, right = lefts.get(rel), rights.get(rel)
-            if left == right:
-                continue
-            left_changed, right_changed = left != old.get(rel), right != old.get(rel)
-            if left_changed and not right_changed:
-                changes.append((pair, pair.left, rel, left))
-            elif right_changed and not left_changed:
-                changes.append((pair, pair.right, rel, right))
+    changes, details = {}, []
+    for left, right, single_file in PAIRS:
+        left_files = read_side(repo, commit, left, single_file)
+        right_files = read_side(repo, commit, right, single_file)
+        base = find_base(repo, commits, left, right)
+        left_changed = changed_paths(repo, base, commit, left, left_files)
+        right_changed = changed_paths(repo, base, commit, right, right_files)
+
+        conflicts = sorted(rel for rel in left_changed & right_changed
+                           if left_files.get(rel) != right_files.get(rel))
+        if conflicts:
+            since = base[:12] if base else "the start of history"
+            lines = [f"conflict {rel or left}: changed differently in {left} "
+                     f"and {right} since {since}" for rel in conflicts]
+            raise Refused("\n".join(lines) + f"\n{len(conflicts)} conflict(s). "
+                          "Make both copies identical (or revert one side) and push again.")
+
+        merged = {}
+        for rel in sorted(left_files.keys() | right_files.keys()):
+            left_entry, right_entry = left_files.get(rel), right_files.get(rel)
+            if rel in left_changed:
+                source, target, entry = left, right, left_entry
             else:
-                conflicts.append((pair, rel))
-    for pair, source, _rel, entry in changes:
-        if pair.single_file and entry is None:
-            target = pair.other(source)
-            raise Refused(f"{source} was deleted but {target} was not; restore "
-                          f"{source}, or delete {target} too to stop syncing them")
-    return bases, head, changes, conflicts
+                source, target, entry = right, left, right_entry
+            if entry is not None:
+                merged[rel] = entry
+            if left_entry == right_entry:
+                continue
+            if single_file and entry is None:
+                raise Refused(f"{source} was deleted but {target} was not; restore "
+                              f"{source}, or delete {target} too to stop syncing them")
+            changes[full_path(target, rel)] = entry
+            if entry is None:
+                action = "delete"
+            elif left_entry is None or right_entry is None:
+                action = "create"
+            else:
+                action = "update"
+            details.append(f"{source} -> {target}: {action}" + (f" {rel}" if rel else ""))
+
+        # Independent additions can still clash: one side adds x, the other x/y.
+        # Refuse before update-index could silently replace either of them.
+        for rel in merged:
+            parent = rel.rpartition("/")[0]
+            while parent:
+                if parent in merged:
+                    raise Refused(f"file/directory conflict in {left} and {right}: {parent}")
+                parent = parent.rpartition("/")[0]
+        details.append(f"Base: {base or 'none (the two sides never matched before)'} "
+                       f"({left} <-> {right})")
+    return changes, "\n".join(["Sync mirrored agent files", "", *details, ""])
 
 
-def describe(head: dict, changes) -> list:
-    lines = []
-    for pair, source, rel, entry in changes:
-        target = pair.other(source)
-        action = "delete" if entry is None else ("update" if rel in head[target] else "create")
-        lines.append(f"{source} -> {target}: {action}" + (f" {rel}" if rel else ""))
-    return lines
-
-
-def report(bases, head, changes, conflicts) -> None:
-    for line in describe(head, changes):
-        print(line)
-    if conflicts:
-        for pair, rel in conflicts:
-            since = bases[pair][:12] if bases[pair] else "the start of history"
-            print(f"conflict {rel or pair.left}: changed differently in {pair.left} "
-                  f"and {pair.right} since {since}", file=sys.stderr)
-        raise Refused(f"{len(conflicts)} conflict(s). Make both copies of each file "
-                      "identical (or revert one side) and push again.")
-
-
-def make_commit(repo: str, parent: str, bases, head: dict, changes) -> str:
+def make_commit(repo: str, parent: str, changes: dict, message: str) -> str:
     """Create the sync commit on top of parent without touching index or worktree."""
     zero = "0" * len(parent)  # works for SHA-1 and SHA-256 repositories
     # --index-info itself drops entries that clash with a new file or directory
     # of the same name; listing removals first keeps the input unambiguous anyway.
-    ordered = sorted(changes, key=lambda change: change[3] is not None)
+    ordered = sorted(changes.items(), key=lambda change: change[1] is not None)
     records = b"".join(
         encode(f"{entry[0] if entry else '0'} {entry[1] if entry else zero}"
-               f"\t{pair.path(pair.other(source), rel)}") + b"\0"
-        for pair, source, rel, entry in ordered)
-    synced = [pair for pair in PAIRS if any(change[0] == pair for change in changes)]
-    message = "\n".join(
-        ["Sync " + "; ".join(f"{pair.left} <-> {pair.right}" for pair in synced), ""]
-        + describe(head, changes) + [""]
-        + [f"Base: {bases[pair] or 'none (the two sides never matched before)'}"
-           f" ({pair.left} <-> {pair.right})" for pair in synced]
-        + [""])
+               f"\t{path}") + b"\0"
+        for path, entry in ordered)
     with tempfile.TemporaryDirectory() as tmp:
         env = {**os.environ, "GIT_INDEX_FILE": os.path.join(tmp, "index")}
         git(repo, "read-tree", parent, env=env)
@@ -232,11 +212,11 @@ def make_commit(repo: str, parent: str, bases, head: dict, changes) -> str:
 
 
 def check(repo: str, rev: str) -> int:
-    bases, head, changes, conflicts = plan(repo, resolve(repo, rev))
-    report(bases, head, changes, conflicts)
+    changes, message = plan(repo, resolve(repo, rev))
     if not changes:
         print("sync-skills: in sync")
         return 0
+    print(message, end="")
     print(f"sync-skills: {len(changes)} change(s) needed")
     return 1
 
@@ -246,15 +226,14 @@ def push(repo: str, remote: str, branch: str) -> int:
     for attempt in range(1, PUSH_ATTEMPTS + 1):
         git(repo, "fetch", "--quiet", "--no-tags", remote, ref)
         tip = resolve(repo, "FETCH_HEAD")
-        bases, head, changes, conflicts = plan(repo, tip)
-        report(bases, head, changes, conflicts)
+        changes, message = plan(repo, tip)
         if not changes:
             print("sync-skills: in sync")
             return 0
-        commit = make_commit(repo, tip, bases, head, changes)
+        print(message, end="")
+        commit = make_commit(repo, tip, changes, message)
         try:
-            # A plain push is a compare-and-swap: it is rejected unless the
-            # remote branch still points at tip, so nothing is overwritten.
+            # A normal push rejects a concurrent advance of the remote branch.
             git(repo, "push", "--quiet", remote, f"{commit}:{ref}")
         except GitError as exc:
             print(f"sync-skills: push attempt {attempt} rejected: {exc}", file=sys.stderr)

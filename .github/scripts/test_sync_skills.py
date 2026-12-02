@@ -98,7 +98,7 @@ class SyncTest(unittest.TestCase):
             mode, _kind, oid = meta.decode().split()
             content = subprocess.run(["git", "-C", str(self.origin), "cat-file", "blob", oid],
                                      capture_output=True, check=True).stdout
-            out[path.decode()[len(side) + 1:]] = (mode, content)
+            out[path.decode("utf-8", "surrogateescape")[len(side) + 1:]] = (mode, content)
         return out
 
     def assert_synced(self, rev, expected: dict):
@@ -199,12 +199,27 @@ class SyncTest(unittest.TestCase):
 
     def test_unusual_file_names_are_copied_exactly(self):
         self.start({"a/SKILL.md": b"a\n"})
-        self.write(f"{A}/a/my file ünïcode.md", b"u\n")
+        names = ("a/my file ünïcode.md", "a/tab\tand\nnewline.md", "a/raw-\udcff.md")
+        for name in names:
+            self.write(f"{A}/{name}", b"u\n")
         self.commit()
         code, _, err = self.push_sync()
         self.assertEqual(code, 0, err)
         self.assert_synced(self.remote_tip(),
-                           {"a/SKILL.md": b"a\n", "a/my file ünïcode.md": b"u\n"})
+                           {"a/SKILL.md": b"a\n", **dict.fromkeys(names, b"u\n")})
+
+    def test_git_blobs_ignore_worktree_conversion_settings(self):
+        self.start({})
+        self.git(self.repo, "config", "core.autocrlf", "true")
+        self.git(self.repo, "config", "core.fileMode", "false")
+        self.git(self.repo, "config", "core.ignoreCase", "true")
+        contents = {"Case": ("100755", b"line\r\n"), "case": ("100644", b"\x00\xff\n")}
+        for name, (mode, data) in contents.items():
+            self.inject(mode, self.blob(data), f"{A}/{name}")
+        self.commit(add=False)
+        code, _, err = self.push_sync()
+        self.assertEqual(code, 0, err)
+        self.assert_synced(self.remote_tip(), contents)
 
     def test_missing_claude_tree_is_created_from_agents(self):
         self.write(f"{A}/a/SKILL.md", b"a\n")
@@ -220,6 +235,11 @@ class SyncTest(unittest.TestCase):
         self.write(".claude/settings.json", b"{}\n")
         self.write(f"{A}/a/SKILL.md", b"a2\n")
         tip = self.commit()
+        self.write("README.md", b"staged readme\n")
+        self.git(self.repo, "add", "README.md")
+        self.write(f"{C}/a/SKILL.md", b"uncommitted local edit\n")
+        index = (self.repo / ".git/index").read_bytes()
+        status = self.git(self.repo, "status", "--porcelain")
         code, _, err = self.push_sync()
         self.assertEqual(code, 0, err)
         new = self.remote_tip()
@@ -227,7 +247,10 @@ class SyncTest(unittest.TestCase):
             self.assertEqual(self.git(self.origin, "rev-parse", f"{new}:{other}"),
                              self.git(self.origin, "rev-parse", f"{tip}:{other}"))
         self.assertEqual(self.git(self.repo, "rev-parse", "HEAD"), tip, "local HEAD unchanged")
-        self.assertEqual(self.git(self.repo, "status", "--porcelain"), "", "clean worktree/index")
+        self.assertEqual((self.repo / ".git/index").read_bytes(), index, "index unchanged")
+        self.assertEqual(self.git(self.repo, "status", "--porcelain"), status)
+        self.assertEqual((self.repo / C / "a/SKILL.md").read_bytes(), b"uncommitted local edit\n")
+        self.assert_synced(new, {"a/SKILL.md": b"a2\n"})
 
     # refusals ------------------------------------------------------------
     def test_same_path_changed_differently_is_a_conflict(self):
@@ -274,6 +297,39 @@ class SyncTest(unittest.TestCase):
         self.inject("160000", tip, f"{A}/a/vendored")
         self.commit(add=False)
         self.assert_refused(f"{A}/a/vendored (git mode 160000)")
+
+    def assert_invalid_skill_root(self, mode):
+        tip = self.start({})
+        self.write("AGENTS.md", b"rules\n")  # this pair must not be synced either
+        self.git(self.repo, "add", "AGENTS.md")
+        oid = tip if mode == "160000" else self.blob(b"target")
+        self.inject(mode, oid, A)
+        self.commit(add=False)
+        self.assert_refused(f"{A} must be a directory", f"git mode {mode}")
+
+    def test_skill_root_file_is_refused(self):
+        self.assert_invalid_skill_root("100644")
+
+    def test_skill_root_symlink_is_refused(self):
+        self.assert_invalid_skill_root("120000")
+
+    def test_skill_root_submodule_is_refused(self):
+        self.assert_invalid_skill_root("160000")
+
+    def test_independent_file_and_directory_additions_conflict(self):
+        self.start({})
+        self.write(f"{A}/x", b"file\n")
+        self.write(f"{C}/x/y", b"nested file\n")
+        self.write("AGENTS.md", b"rules\n")
+        self.commit()
+        self.assert_refused("file/directory conflict", "x")
+
+    def test_delete_against_edit_conflicts(self):
+        self.start({"a/SKILL.md": b"a\n"})
+        self.remove(f"{A}/a/SKILL.md")
+        self.write(f"{C}/a/SKILL.md", b"edit\n")
+        self.commit()
+        self.assert_refused("conflict a/SKILL.md")
 
     # instruction files (AGENTS.md <-> CLAUDE.md) --------------------------
     def instructions(self, data):
