@@ -1,0 +1,48 @@
+name: Sync skills
+
+# Keeps .agents/skills (read by Codex) and .claude/skills (read by Claude Code)
+# identical. A change pushed to one side is copied to the other in a follow-up
+# commit on the same branch. A file changed differently on both sides since the
+# trees last matched fails the run and is left for a person to resolve.
+# Rules and exit codes: .github/scripts/sync_skills.py
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - ".agents/skills/**"
+      - ".claude/skills/**"
+      - ".github/scripts/sync_skills.py"
+      - ".github/scripts/test_sync_skills.py"
+      - ".github/workflows/sync-skills.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-skills-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the script looks back to the last commit where the trees matched
+
+      - name: Test the sync script
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_*.py' -v
+
+      # Commits pushed with the workflow's GITHUB_TOKEN do not trigger new
+      # workflow runs, so the sync commit cannot start a loop.
+      - name: Sync and push
+        env:
+          BRANCH: ${{ github.ref_name }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: python3 -B .github/scripts/sync_skills.py --push "$BRANCH"
