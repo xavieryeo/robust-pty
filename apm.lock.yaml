@@ -7,9 +7,9 @@ dependencies:
 - repo_url: xavieryeo/robust-skills
   name: robust-skills
   host: github.com
-  resolved_commit: c774521b51c2565365611ed3eaf12d03f3434c73
-  resolved_ref: v0.1.0
-  version: 0.1.0
+  resolved_commit: 8b9f1bc7026af6058641287b5b27801c965508c1
+  resolved_ref: v0.1.1
+  version: 0.1.1
   package_type: apm_package
   deployed_files:
   - .agents/skills/engineering-perspective-review
@@ -168,28 +168,28 @@ dependencies:
   - .claude/skills/systems-security-engineering/SKILL.md
   deployed_file_hashes:
     .agents/skills/engineering-perspective-review/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/engineering-perspective-review/SKILL.md: sha256:594895dec8564075f3a8e9748e85a3d213a389a5d3cba6703e38cfd320e62f61
+    .agents/skills/engineering-perspective-review/SKILL.md: sha256:7eacb0325845619c061af060675d6e32a33c4c41b267f8682e0ce490d9a917a9
     .agents/skills/engineering-skill-routing/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/engineering-skill-routing/SKILL.md: sha256:fd01c3d6d5f71bea7d16175f466c2c7902c51706d457b1ae84769f2038c82de7
+    .agents/skills/engineering-skill-routing/SKILL.md: sha256:02da3f6a0c7f655feb0d849b0aa2178c6083f52ff99056147d68f613ed499607
     .agents/skills/first-principles-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/first-principles-engineering/SKILL.md: sha256:11ef9f68cb91400ecfc82343d78c250df48483d4da2dd3a579541dbad84bfd45
+    .agents/skills/first-principles-engineering/SKILL.md: sha256:0cceaa5fc542a12b0819e93b9126058131ac9473d0966ac424ea3c25ae19461d
     .agents/skills/historical-failure-analysis/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/historical-failure-analysis/SKILL.md: sha256:3ed735c87957e4c88586a4d2ce380f654814136cd34a0a6bc452d8075d02220d
-    .agents/skills/historical-failure-analysis/knowledge/README.md: sha256:8e4457fa1150ec07d2ae16621e7af39835c37b37c922ab6eca582c52d0aff1dd
+    .agents/skills/historical-failure-analysis/SKILL.md: sha256:fd819a299af514ebae2f29f8a587cd9e186ae3390d9925395e0d36c14c541d20
+    .agents/skills/historical-failure-analysis/knowledge/README.md: sha256:29645c87e643908c1a2ff9c24b78279b589912cddb0c567585329a5aa00a1bf0
     .agents/skills/historical-failure-analysis/knowledge/linux-security.md: sha256:429426079c9b8febfc4d8a124a49e4da300d7b2e810a4fc7228c724faf920fc7
     .agents/skills/historical-failure-analysis/knowledge/linux.md: sha256:af1aa5fb590212668b8fd65a99731d43433ce4fa3504e3ef88acd61d65a45027
-    .agents/skills/historical-failure-analysis/knowledge/pty.md: sha256:29c67585e869ae0a32a5481b6540d4b35d3e09cb89913bcc277f8481084fb441
+    .agents/skills/historical-failure-analysis/knowledge/pty.md: sha256:6dd14604e3a0ecf5e4e94be8c41093be4ed3453742f093a66f2972369c56f892
     .agents/skills/historical-failure-analysis/knowledge/rust.md: sha256:9f610c1e528504ef586ccddfc6cdd3bc995002fc2413d10b4514d8737b74fe74
     .agents/skills/linux-isolation-interoperability/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/linux-isolation-interoperability/SKILL.md: sha256:ed0f114ab15f615438127d1a4773ac877100dfbb87faf213bd2ebc7e17011f18
+    .agents/skills/linux-isolation-interoperability/SKILL.md: sha256:22f221d2dba39cd9e6efe003b23a045516035524c873fc7446fb98dc39adb11c
     .agents/skills/linux-kernel-semantics/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .agents/skills/linux-kernel-semantics/SKILL.md: sha256:695c46f0a9904ca0b0d25d90b53554e63d0e5630f2b86653cc65ea46dee66050
     .agents/skills/linux-security-enforcement/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/linux-security-enforcement/SKILL.md: sha256:c0db541ebb8896eda500f47b364379755e68a92b882dc7cf29aa76e309518cb3
+    .agents/skills/linux-security-enforcement/SKILL.md: sha256:570b2a8fa453a504419e3c9fec161a0a8a05ac306389deba825df67e6693e06b
     .agents/skills/linux-systems-tracing/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/linux-systems-tracing/SKILL.md: sha256:43e7d4272580d19e661f77f93a47f1fb0019add1496f6414df94e736575ccac1
+    .agents/skills/linux-systems-tracing/SKILL.md: sha256:54a63f556bec42b1a3a7060ed2146675971deb79d6f4c29c9690ad4d0ba3c8b5
     .agents/skills/pty-conformance-testing/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/pty-conformance-testing/SKILL.md: sha256:f23f7949efb21f88206bc3af1a7ce2ea10ca8945254fa3f449f9b8c632d979b6
+    .agents/skills/pty-conformance-testing/SKILL.md: sha256:1716d0793be6a322737d5c7e7f996d5027b7c90205f13ace57b2668e9a789e88
     .agents/skills/pty-io-correctness/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .agents/skills/pty-io-correctness/SKILL.md: sha256:e98a983f48f37498dfea7c68acae48c8db68f7c80c492d18ded7caa32be92264
     .agents/skills/pty-resource-ownership/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
@@ -201,7 +201,7 @@ dependencies:
     .agents/skills/rust-concurrency/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .agents/skills/rust-concurrency/SKILL.md: sha256:809020e6e8cc5376f3065681088ed01faa6948cd746cb4ce778302c79855b1f8
     .agents/skills/rust-dependency-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/rust-dependency-engineering/SKILL.md: sha256:0398ad23c5abeb3eb1c0cb8fdae5a0a5078dd83325562eaf7914da53d39a1aab
+    .agents/skills/rust-dependency-engineering/SKILL.md: sha256:4a819e4c3df46609c5bf12786c905f5b8856d7eaf148d9ca63cbfbd91f2df40c
     .agents/skills/rust-fuzzing-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .agents/skills/rust-fuzzing-engineering/SKILL.md: sha256:d878f4cd7fd532e6a519be50163ecc408517e0074fc65ebf8cb591ca46725b60
     .agents/skills/rust-idiomatic-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
@@ -209,9 +209,9 @@ dependencies:
     .agents/skills/rust-soundness/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .agents/skills/rust-soundness/SKILL.md: sha256:40acf2292cec9f32c3d10ddd4e7fa21f3d7c0411639adf440c370cba0e1c4d11
     .agents/skills/software-architecture/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/software-architecture/SKILL.md: sha256:6c5ea48a2521164688e595934b22a86bb842e6705e4cfaa06b9dddc31d98e716
+    .agents/skills/software-architecture/SKILL.md: sha256:b180c026757cbbcf0ea855bbc74cf646e04257c6321c213dfb9ec9505172caf7
     .agents/skills/software-testing-methodology/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .agents/skills/software-testing-methodology/SKILL.md: sha256:3951e7b13ac597e82475178f589d058702796de05a9d3ed591c37f85e9101ea9
+    .agents/skills/software-testing-methodology/SKILL.md: sha256:0a7c1786aa4798278e196d05b57d6ea56b733a4dcb043de1720caedeab5b0a1e
     .agents/skills/systems-observability/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .agents/skills/systems-observability/SKILL.md: sha256:c7309a11371033f7eafd1097c1adaf97de8c9cda0752fbbe34678537ad241af3
     .agents/skills/systems-performance-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
@@ -221,28 +221,28 @@ dependencies:
     .agents/skills/systems-security-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .agents/skills/systems-security-engineering/SKILL.md: sha256:e7154bdd113b206792a42a067b3ea3a40d7c92f503526d7c951066c172a711b2
     .claude/skills/engineering-perspective-review/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/engineering-perspective-review/SKILL.md: sha256:594895dec8564075f3a8e9748e85a3d213a389a5d3cba6703e38cfd320e62f61
+    .claude/skills/engineering-perspective-review/SKILL.md: sha256:7eacb0325845619c061af060675d6e32a33c4c41b267f8682e0ce490d9a917a9
     .claude/skills/engineering-skill-routing/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/engineering-skill-routing/SKILL.md: sha256:fd01c3d6d5f71bea7d16175f466c2c7902c51706d457b1ae84769f2038c82de7
+    .claude/skills/engineering-skill-routing/SKILL.md: sha256:02da3f6a0c7f655feb0d849b0aa2178c6083f52ff99056147d68f613ed499607
     .claude/skills/first-principles-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/first-principles-engineering/SKILL.md: sha256:11ef9f68cb91400ecfc82343d78c250df48483d4da2dd3a579541dbad84bfd45
+    .claude/skills/first-principles-engineering/SKILL.md: sha256:0cceaa5fc542a12b0819e93b9126058131ac9473d0966ac424ea3c25ae19461d
     .claude/skills/historical-failure-analysis/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/historical-failure-analysis/SKILL.md: sha256:3ed735c87957e4c88586a4d2ce380f654814136cd34a0a6bc452d8075d02220d
-    .claude/skills/historical-failure-analysis/knowledge/README.md: sha256:8e4457fa1150ec07d2ae16621e7af39835c37b37c922ab6eca582c52d0aff1dd
+    .claude/skills/historical-failure-analysis/SKILL.md: sha256:fd819a299af514ebae2f29f8a587cd9e186ae3390d9925395e0d36c14c541d20
+    .claude/skills/historical-failure-analysis/knowledge/README.md: sha256:29645c87e643908c1a2ff9c24b78279b589912cddb0c567585329a5aa00a1bf0
     .claude/skills/historical-failure-analysis/knowledge/linux-security.md: sha256:429426079c9b8febfc4d8a124a49e4da300d7b2e810a4fc7228c724faf920fc7
     .claude/skills/historical-failure-analysis/knowledge/linux.md: sha256:af1aa5fb590212668b8fd65a99731d43433ce4fa3504e3ef88acd61d65a45027
-    .claude/skills/historical-failure-analysis/knowledge/pty.md: sha256:29c67585e869ae0a32a5481b6540d4b35d3e09cb89913bcc277f8481084fb441
+    .claude/skills/historical-failure-analysis/knowledge/pty.md: sha256:6dd14604e3a0ecf5e4e94be8c41093be4ed3453742f093a66f2972369c56f892
     .claude/skills/historical-failure-analysis/knowledge/rust.md: sha256:9f610c1e528504ef586ccddfc6cdd3bc995002fc2413d10b4514d8737b74fe74
     .claude/skills/linux-isolation-interoperability/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/linux-isolation-interoperability/SKILL.md: sha256:ed0f114ab15f615438127d1a4773ac877100dfbb87faf213bd2ebc7e17011f18
+    .claude/skills/linux-isolation-interoperability/SKILL.md: sha256:22f221d2dba39cd9e6efe003b23a045516035524c873fc7446fb98dc39adb11c
     .claude/skills/linux-kernel-semantics/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .claude/skills/linux-kernel-semantics/SKILL.md: sha256:695c46f0a9904ca0b0d25d90b53554e63d0e5630f2b86653cc65ea46dee66050
     .claude/skills/linux-security-enforcement/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/linux-security-enforcement/SKILL.md: sha256:c0db541ebb8896eda500f47b364379755e68a92b882dc7cf29aa76e309518cb3
+    .claude/skills/linux-security-enforcement/SKILL.md: sha256:570b2a8fa453a504419e3c9fec161a0a8a05ac306389deba825df67e6693e06b
     .claude/skills/linux-systems-tracing/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/linux-systems-tracing/SKILL.md: sha256:43e7d4272580d19e661f77f93a47f1fb0019add1496f6414df94e736575ccac1
+    .claude/skills/linux-systems-tracing/SKILL.md: sha256:54a63f556bec42b1a3a7060ed2146675971deb79d6f4c29c9690ad4d0ba3c8b5
     .claude/skills/pty-conformance-testing/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/pty-conformance-testing/SKILL.md: sha256:f23f7949efb21f88206bc3af1a7ce2ea10ca8945254fa3f449f9b8c632d979b6
+    .claude/skills/pty-conformance-testing/SKILL.md: sha256:1716d0793be6a322737d5c7e7f996d5027b7c90205f13ace57b2668e9a789e88
     .claude/skills/pty-io-correctness/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .claude/skills/pty-io-correctness/SKILL.md: sha256:e98a983f48f37498dfea7c68acae48c8db68f7c80c492d18ded7caa32be92264
     .claude/skills/pty-resource-ownership/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
@@ -254,7 +254,7 @@ dependencies:
     .claude/skills/rust-concurrency/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .claude/skills/rust-concurrency/SKILL.md: sha256:809020e6e8cc5376f3065681088ed01faa6948cd746cb4ce778302c79855b1f8
     .claude/skills/rust-dependency-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/rust-dependency-engineering/SKILL.md: sha256:0398ad23c5abeb3eb1c0cb8fdae5a0a5078dd83325562eaf7914da53d39a1aab
+    .claude/skills/rust-dependency-engineering/SKILL.md: sha256:4a819e4c3df46609c5bf12786c905f5b8856d7eaf148d9ca63cbfbd91f2df40c
     .claude/skills/rust-fuzzing-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .claude/skills/rust-fuzzing-engineering/SKILL.md: sha256:d878f4cd7fd532e6a519be50163ecc408517e0074fc65ebf8cb591ca46725b60
     .claude/skills/rust-idiomatic-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
@@ -262,9 +262,9 @@ dependencies:
     .claude/skills/rust-soundness/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .claude/skills/rust-soundness/SKILL.md: sha256:40acf2292cec9f32c3d10ddd4e7fa21f3d7c0411639adf440c370cba0e1c4d11
     .claude/skills/software-architecture/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/software-architecture/SKILL.md: sha256:6c5ea48a2521164688e595934b22a86bb842e6705e4cfaa06b9dddc31d98e716
+    .claude/skills/software-architecture/SKILL.md: sha256:b180c026757cbbcf0ea855bbc74cf646e04257c6321c213dfb9ec9505172caf7
     .claude/skills/software-testing-methodology/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
-    .claude/skills/software-testing-methodology/SKILL.md: sha256:3951e7b13ac597e82475178f589d058702796de05a9d3ed591c37f85e9101ea9
+    .claude/skills/software-testing-methodology/SKILL.md: sha256:0a7c1786aa4798278e196d05b57d6ea56b733a4dcb043de1720caedeab5b0a1e
     .claude/skills/systems-observability/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .claude/skills/systems-observability/SKILL.md: sha256:c7309a11371033f7eafd1097c1adaf97de8c9cda0752fbbe34678537ad241af3
     .claude/skills/systems-performance-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
@@ -273,7 +273,7 @@ dependencies:
     .claude/skills/systems-reliability-engineering/SKILL.md: sha256:9f3cd614bb918955fcbcb3ee60fb72d8d606fd489b5f73ddb449540690385757
     .claude/skills/systems-security-engineering/LICENSE: sha256:75eedc16bf7c59cf19a42b636c086456313cb1f434bf3f9a7ff4dd5924184e51
     .claude/skills/systems-security-engineering/SKILL.md: sha256:e7154bdd113b206792a42a067b3ea3a40d7c92f503526d7c951066c172a711b2
-  content_hash: sha256:79f42fd8388cf9b01c2b8866dd2feed3a8c0513aa6c835289743b287e4acb787
+  content_hash: sha256:1b30a9307c9bd3201a6b379393ac912b8ab162a6b405509082e2dceda8854cda
   declared_license: MIT
   carried_licenses:
   - path: .apm/skills/engineering-perspective-review/LICENSE
@@ -375,7 +375,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:594895dec8564075f3a8e9748e85a3d213a389a5d3cba6703e38cfd320e62f61
+  content_hash: sha256:7eacb0325845619c061af060675d6e32a33c4c41b267f8682e0ce490d9a917a9
 - kind: project-relative
   target: claude
   value: .claude/skills/engineering-skill-routing
@@ -402,7 +402,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:fd01c3d6d5f71bea7d16175f466c2c7902c51706d457b1ae84769f2038c82de7
+  content_hash: sha256:02da3f6a0c7f655feb0d849b0aa2178c6083f52ff99056147d68f613ed499607
 - kind: project-relative
   target: claude
   value: .claude/skills/first-principles-engineering
@@ -429,7 +429,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:11ef9f68cb91400ecfc82343d78c250df48483d4da2dd3a579541dbad84bfd45
+  content_hash: sha256:0cceaa5fc542a12b0819e93b9126058131ac9473d0966ac424ea3c25ae19461d
 - kind: project-relative
   target: claude
   value: .claude/skills/historical-failure-analysis
@@ -456,7 +456,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:3ed735c87957e4c88586a4d2ce380f654814136cd34a0a6bc452d8075d02220d
+  content_hash: sha256:fd819a299af514ebae2f29f8a587cd9e186ae3390d9925395e0d36c14c541d20
 - kind: project-relative
   target: claude
   value: .claude/skills/historical-failure-analysis/knowledge/README.md
@@ -465,7 +465,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:8e4457fa1150ec07d2ae16621e7af39835c37b37c922ab6eca582c52d0aff1dd
+  content_hash: sha256:29645c87e643908c1a2ff9c24b78279b589912cddb0c567585329a5aa00a1bf0
 - kind: project-relative
   target: claude
   value: .claude/skills/historical-failure-analysis/knowledge/linux-security.md
@@ -492,7 +492,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:29c67585e869ae0a32a5481b6540d4b35d3e09cb89913bcc277f8481084fb441
+  content_hash: sha256:6dd14604e3a0ecf5e4e94be8c41093be4ed3453742f093a66f2972369c56f892
 - kind: project-relative
   target: claude
   value: .claude/skills/historical-failure-analysis/knowledge/rust.md
@@ -528,7 +528,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:ed0f114ab15f615438127d1a4773ac877100dfbb87faf213bd2ebc7e17011f18
+  content_hash: sha256:22f221d2dba39cd9e6efe003b23a045516035524c873fc7446fb98dc39adb11c
 - kind: project-relative
   target: claude
   value: .claude/skills/linux-kernel-semantics
@@ -582,7 +582,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:c0db541ebb8896eda500f47b364379755e68a92b882dc7cf29aa76e309518cb3
+  content_hash: sha256:570b2a8fa453a504419e3c9fec161a0a8a05ac306389deba825df67e6693e06b
 - kind: project-relative
   target: claude
   value: .claude/skills/linux-systems-tracing
@@ -609,7 +609,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:43e7d4272580d19e661f77f93a47f1fb0019add1496f6414df94e736575ccac1
+  content_hash: sha256:54a63f556bec42b1a3a7060ed2146675971deb79d6f4c29c9690ad4d0ba3c8b5
 - kind: project-relative
   target: claude
   value: .claude/skills/pty-conformance-testing
@@ -636,7 +636,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:f23f7949efb21f88206bc3af1a7ce2ea10ca8945254fa3f449f9b8c632d979b6
+  content_hash: sha256:1716d0793be6a322737d5c7e7f996d5027b7c90205f13ace57b2668e9a789e88
 - kind: project-relative
   target: claude
   value: .claude/skills/pty-io-correctness
@@ -798,7 +798,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:0398ad23c5abeb3eb1c0cb8fdae5a0a5078dd83325562eaf7914da53d39a1aab
+  content_hash: sha256:4a819e4c3df46609c5bf12786c905f5b8856d7eaf148d9ca63cbfbd91f2df40c
 - kind: project-relative
   target: claude
   value: .claude/skills/rust-fuzzing-engineering
@@ -906,7 +906,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:6c5ea48a2521164688e595934b22a86bb842e6705e4cfaa06b9dddc31d98e716
+  content_hash: sha256:b180c026757cbbcf0ea855bbc74cf646e04257c6321c213dfb9ec9505172caf7
 - kind: project-relative
   target: claude
   value: .claude/skills/software-testing-methodology
@@ -933,7 +933,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:3951e7b13ac597e82475178f589d058702796de05a9d3ed591c37f85e9101ea9
+  content_hash: sha256:0a7c1786aa4798278e196d05b57d6ea56b733a4dcb043de1720caedeab5b0a1e
 - kind: project-relative
   target: claude
   value: .claude/skills/systems-observability
@@ -1068,7 +1068,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:594895dec8564075f3a8e9748e85a3d213a389a5d3cba6703e38cfd320e62f61
+  content_hash: sha256:7eacb0325845619c061af060675d6e32a33c4c41b267f8682e0ce490d9a917a9
 - kind: project-relative
   target: codex
   value: .agents/skills/engineering-skill-routing
@@ -1095,7 +1095,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:fd01c3d6d5f71bea7d16175f466c2c7902c51706d457b1ae84769f2038c82de7
+  content_hash: sha256:02da3f6a0c7f655feb0d849b0aa2178c6083f52ff99056147d68f613ed499607
 - kind: project-relative
   target: codex
   value: .agents/skills/first-principles-engineering
@@ -1122,7 +1122,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:11ef9f68cb91400ecfc82343d78c250df48483d4da2dd3a579541dbad84bfd45
+  content_hash: sha256:0cceaa5fc542a12b0819e93b9126058131ac9473d0966ac424ea3c25ae19461d
 - kind: project-relative
   target: codex
   value: .agents/skills/historical-failure-analysis
@@ -1149,7 +1149,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:3ed735c87957e4c88586a4d2ce380f654814136cd34a0a6bc452d8075d02220d
+  content_hash: sha256:fd819a299af514ebae2f29f8a587cd9e186ae3390d9925395e0d36c14c541d20
 - kind: project-relative
   target: codex
   value: .agents/skills/historical-failure-analysis/knowledge/README.md
@@ -1158,7 +1158,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:8e4457fa1150ec07d2ae16621e7af39835c37b37c922ab6eca582c52d0aff1dd
+  content_hash: sha256:29645c87e643908c1a2ff9c24b78279b589912cddb0c567585329a5aa00a1bf0
 - kind: project-relative
   target: codex
   value: .agents/skills/historical-failure-analysis/knowledge/linux-security.md
@@ -1185,7 +1185,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:29c67585e869ae0a32a5481b6540d4b35d3e09cb89913bcc277f8481084fb441
+  content_hash: sha256:6dd14604e3a0ecf5e4e94be8c41093be4ed3453742f093a66f2972369c56f892
 - kind: project-relative
   target: codex
   value: .agents/skills/historical-failure-analysis/knowledge/rust.md
@@ -1221,7 +1221,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:ed0f114ab15f615438127d1a4773ac877100dfbb87faf213bd2ebc7e17011f18
+  content_hash: sha256:22f221d2dba39cd9e6efe003b23a045516035524c873fc7446fb98dc39adb11c
 - kind: project-relative
   target: codex
   value: .agents/skills/linux-kernel-semantics
@@ -1275,7 +1275,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:c0db541ebb8896eda500f47b364379755e68a92b882dc7cf29aa76e309518cb3
+  content_hash: sha256:570b2a8fa453a504419e3c9fec161a0a8a05ac306389deba825df67e6693e06b
 - kind: project-relative
   target: codex
   value: .agents/skills/linux-systems-tracing
@@ -1302,7 +1302,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:43e7d4272580d19e661f77f93a47f1fb0019add1496f6414df94e736575ccac1
+  content_hash: sha256:54a63f556bec42b1a3a7060ed2146675971deb79d6f4c29c9690ad4d0ba3c8b5
 - kind: project-relative
   target: codex
   value: .agents/skills/pty-conformance-testing
@@ -1329,7 +1329,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:f23f7949efb21f88206bc3af1a7ce2ea10ca8945254fa3f449f9b8c632d979b6
+  content_hash: sha256:1716d0793be6a322737d5c7e7f996d5027b7c90205f13ace57b2668e9a789e88
 - kind: project-relative
   target: codex
   value: .agents/skills/pty-io-correctness
@@ -1491,7 +1491,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:0398ad23c5abeb3eb1c0cb8fdae5a0a5078dd83325562eaf7914da53d39a1aab
+  content_hash: sha256:4a819e4c3df46609c5bf12786c905f5b8856d7eaf148d9ca63cbfbd91f2df40c
 - kind: project-relative
   target: codex
   value: .agents/skills/rust-fuzzing-engineering
@@ -1599,7 +1599,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:6c5ea48a2521164688e595934b22a86bb842e6705e4cfaa06b9dddc31d98e716
+  content_hash: sha256:b180c026757cbbcf0ea855bbc74cf646e04257c6321c213dfb9ec9505172caf7
 - kind: project-relative
   target: codex
   value: .agents/skills/software-testing-methodology
@@ -1626,7 +1626,7 @@ deployments:
   owners:
   - xavieryeo/robust-skills
   active_owner: xavieryeo/robust-skills
-  content_hash: sha256:3951e7b13ac597e82475178f589d058702796de05a9d3ed591c37f85e9101ea9
+  content_hash: sha256:0a7c1786aa4798278e196d05b57d6ea56b733a4dcb043de1720caedeab5b0a1e
 - kind: project-relative
   target: codex
   value: .agents/skills/systems-observability

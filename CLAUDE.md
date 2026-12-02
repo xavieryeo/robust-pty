@@ -8,6 +8,14 @@ Shared skills come from [xavieryeo/robust-skills](https://github.com/xavieryeo/r
 
 strict-pty is proposed Linux-first hardened PTY infrastructure: allocation, typed descriptors, terminal configuration, I/O, lifecycle and optional IPC/async adapters. It is not a process execution engine, sandbox, terminal renderer, multiplexer or session daemon. Do not assume proposed features exist. pty-conformance must remain independent of strict-pty as its test oracle.
 
+### Project boundaries and test priorities
+
+- For strict-pty, require capabilities to belong in a PTY library and provide value beyond existing crates; prefer upstream improvements when adequate. Keep sandbox orchestration and environment management outside the library unless an approved requirement needs a minimal interface. Authentication, process supervision and policy belong at application boundaries; no VMM backend belongs in strict-pty. An environment used for interoperability tests, such as nono, does not become a library dependency.
+- strict-pty must not silently install security filters, modify LSM profiles, drop credentials, change namespace membership, relax policy or claim to sandbox callers. Avoid process-wide changes and do not modify service or host security configuration. Refuse unmet strict guarantees with meaningful errors.
+- Keep tracing dependencies out of strict-pty. In pty-conformance, tracing is optional diagnostic evidence; verify behavior without it and require a syscall sequence only when the documented contract requires one.
+- Keep pty-conformance's oracle independent of strict-pty and majority competitor output. Preserve each adapter's native behavior, compare equivalent claims and never require strict-pty-specific semantics from another library unless it claims them. Historical defects in other projects do not establish defects in strict-pty or prove that it fixes them.
+- For pty-conformance security profiles, prioritize native unprivileged Linux, capability reductions, isolated FD limits, user/mount namespaces and seccomp denial. Add Landlock, SELinux/AppArmor, Bubblewrap and rootless OCI when relevant; defer LXC/LXD, gVisor and microVM profiles until a concrete use case. Each profile needs prerequisites, expected allowed/denied operations, an independent oracle and teardown. Verify active enforcement and distinguish unsupported, skipped and harness failures. This is an intended matrix, not implemented coverage; never weaken host protections or silently privilege tests to pass it.
+
 ## Terms
 
 - **Strict** (strict allocation, strict mode, strict guarantee): a guarantee the caller requests, which the library must establish or refuse with an error, never satisfy by silent fallback. For example, strict allocation prefers descriptor-based peer opening (TIOCGPTPEER) and rejects prohibited pathname fallback. Which strict guarantees strict-pty offers is not yet designed.
