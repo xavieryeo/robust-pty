@@ -1,6 +1,8 @@
 # Engineering doctrine
 
-Scope: strict-pty and implementation-neutral pty-conformance work. Apply this policy to every change. Select relevant skills using [the skill index](.agents/skills/README.md); do not load all 23 for every task.
+Scope: strict-pty and implementation-neutral pty-conformance work. Apply this policy to every change. Select relevant skills using [the skill index](.agents/skills/engineering-skill-routing/SKILL.md); do not load all 23 specialist skills for every task.
+
+Shared skills come from [xavieryeo/robust-skills](https://github.com/xavieryeo/robust-skills), pinned in `apm.yml` and `apm.lock.yaml`. Run `apm install --frozen` after cloning; see [setup](README.md#install-the-engineering-skills). Edit shared skills in their source repository, not the generated `.agents/skills/` or `.claude/skills/` copies. Keep this project doctrine identical in `AGENTS.md` and `CLAUDE.md`.
 
 ## Scope
 
