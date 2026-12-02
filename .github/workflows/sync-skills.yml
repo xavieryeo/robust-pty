@@ -1,12 +1,10 @@
 name: Sync skills
 
 # Keeps .agents/skills (read by Codex) and .claude/skills (read by Claude Code)
-# identical, and likewise AGENTS.md (Codex) and CLAUDE.md (Claude Code). A
-# change pushed to one side is copied to the other in a follow-up commit on the
-# same branch. A file changed differently on both sides since they last matched
-# fails the run and is left for a person to resolve, as does deleting only one
-# of AGENTS.md and CLAUDE.md.
-# Rules and exit codes: .github/scripts/sync_skills.py
+# identical, and likewise AGENTS.md (Codex) and CLAUDE.md (Claude Code).
+# Copy files missing on either side; refuse differing files present on both.
+# Edit and delete existing files on both sides. A one-sided deletion is restored.
+# Rules and exit codes: .github/scripts/sync_skills.sh
 
 on:
   push:
@@ -16,7 +14,7 @@ on:
       - ".claude/skills/**"
       - "AGENTS.md"
       - "CLAUDE.md"
-      - ".github/scripts/sync_skills.py"
+      - ".github/scripts/sync_skills.sh"
       - ".github/scripts/test_sync_skills.py"
       - ".github/workflows/sync-skills.yml"
   workflow_dispatch:
@@ -34,8 +32,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # the script looks back to the last commit where the trees matched
 
       - name: Test the sync script
         run: python3 -B -m unittest discover -s .github/scripts -p 'test_*.py' -v
@@ -49,4 +45,4 @@ jobs:
           GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: github-actions[bot]
           GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
-        run: python3 -B .github/scripts/sync_skills.py --push "$BRANCH"
+        run: bash .github/scripts/sync_skills.sh --push "$BRANCH"
